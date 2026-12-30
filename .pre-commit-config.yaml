@@ -1,0 +1,17 @@
+repos:
+
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.6
+  hooks:
+  - id: ruff-check
+    # 固定分组，避免上游源码副本和检出目录名影响本地与 CI 的导入排序。
+    args: [--config, 'lint.isort.known-third-party = ["astrbot", "astrbot_plugin_bmi_calculator"]']
+  - id: ruff-format
+
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: trailing-whitespace
+  - id: end-of-file-fixer
+  - id: check-yaml
+  - id: check-added-large-files
