@@ -69,7 +69,6 @@ class AstrBotIntegrationTest(unittest.IsolatedAsyncioTestCase):
                 ".venv",
                 "__pycache__",
                 "tests",
-                "REFACTOR_PLAN.md",
             ),
         )
         (self.tmp / "data" / "__init__.py").write_text("")
