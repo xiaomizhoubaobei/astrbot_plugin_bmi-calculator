@@ -1,0 +1,105 @@
+{
+  "underweight": {
+    "type": "list",
+    "description": "i18n:config.underweight.description",
+    "hint": "i18n:config.underweight.hint",
+    "default": [
+      "您的体重稍轻，请适度增加营养摄入。",
+      "为了更好的健康，可以尝试多食用一些富含营养的食物。",
+      "多摄入一些蛋白质和健康脂肪，有助于提升身体素质。",
+      "健康增重需要时间，可以根据自身状况，合理适当增重。",
+      "请适当增加饮食量吧，这会更有助于身体的发展哦~"
+    ]
+  },
+  "normal": {
+    "type": "list",
+    "description": "i18n:config.normal.description",
+    "hint": "i18n:config.normal.hint",
+    "default": [
+      "您的体重很标准，继续保持健康的生活方式吧！",
+      "正常体重是身体健康的一项标志，继续保持良好的生活习惯。",
+      "恭喜您保持了理想的体重，坚持下去会更加健康。",
+      "继续维持正常体重吧！有益于心血管和全身健康哦~",
+      "加油！继续保持正常体重！有效预防慢性疾病。"
+    ]
+  },
+  "overweight": {
+    "type": "list",
+    "description": "i18n:config.overweight.description",
+    "hint": "i18n:config.overweight.hint",
+    "default": [
+      "注意啦，您的体重是健康的，但身体已经不苗条了唔，适当锻炼很重要哦~",
+      "控制饮食，适度运动，是改善体重的有效途径。",
+      "每天保持适量的运动，有助于控制体重。",
+      "建议逐渐减少高热量食物的摄入。",
+      "合理的饮食结构对控制超重非常重要。"
+    ]
+  },
+  "moderately_obese": {
+    "type": "list",
+    "description": "i18n:config.moderately_obese.description",
+    "hint": "i18n:config.moderately_obese.hint",
+    "default": [
+      "建议调整饮食，并开始健康的锻炼计划。",
+      "适度的有氧运动对减轻体重有积极的影响。",
+      "控制每餐的食量，有助于逐渐减轻体重。",
+      "定期测量体重，可以更好地掌握减肥的效果。",
+      "保持心情愉快，对减肥效果也有积极作用。"
+    ]
+  },
+  "severely_obese": {
+    "type": "list",
+    "description": "i18n:config.severely_obese.description",
+    "hint": "i18n:config.severely_obese.hint",
+    "default": [
+      "请重视您的健康，定期咨询医生和制定减重计划。",
+      "建议您了解适合自己的减肥方式，这会更有助于提高成功率哦~",
+      "慢慢来，稳步减肥比急功近利更有益。",
+      "注重饮食的多样性，有助于提高减肥效果。",
+      "每天保持充足的水分摄入，对减肥有一定帮助。"
+    ]
+  },
+  "very_severely_obese": {
+    "type": "list",
+    "description": "i18n:config.very_severely_obese.description",
+    "hint": "i18n:config.very_severely_obese.hint",
+    "default": [
+      "非常建议您咨询医生，制定科学的饮食和锻炼方案。",
+      "非常建议您逐渐减轻体重，您需要全方位的合理调整生活习惯。",
+      "非常建议您寻找减肥的合适方式，这可以更好地保持身体健康。",
+      "非常建议您与医生合作，制定个性化的减肥计划更为有效。",
+      "请积极参与健康社群，非常建议您向他人学习减肥经验。"
+    ]
+  },
+  "enable_ai_advice": {
+    "type": "bool",
+    "description": "i18n:config.enable_ai_advice.description",
+    "hint": "i18n:config.enable_ai_advice.hint",
+    "default": false
+  },
+  "ai_provider_id": {
+    "type": "string",
+    "_special": "select_provider",
+    "description": "i18n:config.ai_provider_id.description",
+    "hint": "i18n:config.ai_provider_id.hint",
+    "default": ""
+  },
+  "ai_timeout_seconds": {
+    "type": "float",
+    "description": "i18n:config.ai_timeout_seconds.description",
+    "hint": "i18n:config.ai_timeout_seconds.hint",
+    "default": 15.0
+  },
+  "ai_max_retries": {
+    "type": "int",
+    "description": "i18n:config.ai_max_retries.description",
+    "hint": "i18n:config.ai_max_retries.hint",
+    "default": 2
+  },
+  "ai_rate_limit_per_minute": {
+    "type": "int",
+    "description": "i18n:config.ai_rate_limit_per_minute.description",
+    "hint": "i18n:config.ai_rate_limit_per_minute.hint",
+    "default": 10
+  }
+}

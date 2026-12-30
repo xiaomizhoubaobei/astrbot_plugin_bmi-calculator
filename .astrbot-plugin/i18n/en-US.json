@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "display_name": "BMI Calculator",
+    "short_desc": "Calculate BMI and health category, with optional AI advice.",
+    "desc": "Calculate BMI from height (cm) and weight (jin), return a health category and tip; optionally generate personalized health advice via AstrBot's built-in LLM and register a calculate_bmi tool for the Agent."
+  },
+  "config": {
+    "underweight": {
+      "description": "Tips for underweight",
+      "hint": "Randomly picked when BMI < 18.5"
+    },
+    "normal": {
+      "description": "Tips for normal weight",
+      "hint": "Randomly picked when 18.5 <= BMI < 25"
+    },
+    "overweight": {
+      "description": "Tips for overweight",
+      "hint": "Randomly picked when 25 <= BMI < 30"
+    },
+    "moderately_obese": {
+      "description": "Tips for obesity class I",
+      "hint": "Randomly picked when 30 <= BMI < 35"
+    },
+    "severely_obese": {
+      "description": "Tips for obesity class II",
+      "hint": "Randomly picked when 35 <= BMI < 40"
+    },
+    "very_severely_obese": {
+      "description": "Tips for obesity class III",
+      "hint": "Randomly picked when BMI >= 40"
+    },
+    "enable_ai_advice": {
+      "description": "Enable AI health advice",
+      "hint": "Append LLM-generated advice after the rule-based result; disabled by default"
+    },
+    "ai_provider_id": {
+      "description": "Model provider for AI advice",
+      "hint": "Choose a configured chat model; leave empty to use the session's current provider"
+    },
+    "ai_timeout_seconds": {
+      "description": "AI request timeout (seconds)",
+      "hint": "Timeout for a single LLM call; failures fall back to the rule-based result"
+    },
+    "ai_max_retries": {
+      "description": "Maximum AI request retries",
+      "hint": "Exponential backoff retries only for timeouts, 429 and 5xx errors"
+    },
+    "ai_rate_limit_per_minute": {
+      "description": "Per-session AI advice limit per minute",
+      "hint": "When exceeded, AI advice is skipped for that session"
+    }
+  },
+  "messages": {
+    "missing_params": "Please provide height (cm) and weight (jin), e.g. /bmi 175 145.",
+    "not_number": "Height (cm) and weight (jin) must be numbers, e.g. /bmi 175 145.",
+    "zero_value": "Height (cm) and weight (jin) must not be 0. Please enter valid values.",
+    "out_of_range": "The height (cm) or weight (jin) value seems out of plausible human range, e.g. /bmi 170 120.",
+    "invalid_bmi": "The calculated BMI is abnormal. Please check the height (cm) and weight (jin) values.",
+    "result_line": "Your BMI is {bmi}.",
+    "ai_prefix": "AI health advice:",
+    "category_underweight": "Underweight",
+    "category_normal": "Normal weight",
+    "category_overweight": "Overweight",
+    "category_moderately_obese": "Obesity class I",
+    "category_severely_obese": "Obesity class II",
+    "category_very_severely_obese": "Obesity class III",
+    "tool_invalid_args": "Parameters height_cm and weight_jin must be numbers.",
+    "tool_result": "BMI: {bmi}, category: {category}.",
+    "language_name": "English"
+  }
+}

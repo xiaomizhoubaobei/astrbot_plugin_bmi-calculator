@@ -1,0 +1,8 @@
+name: astrbot_plugin_bmi_calculator
+display_name: BMI 计算器
+short_desc: 计算 BMI 与健康分级，可选 AI 健康建议。
+desc: 计算身高（cm）与体重（斤）对应的 BMI，按连续区间输出健康分级与提示语；可选用 AstrBot 内置 LLM 提供个性化健康建议，并注册 calculate_bmi 工具供 Agent 调用。
+version: v1.0.0
+author: XMZZUZHI
+repo: https://cnb.cool/XMZZUZHI/Astrbot/astrbot_plugin_bmi-calculator
+astrbot_version: ">=4.16,<5"

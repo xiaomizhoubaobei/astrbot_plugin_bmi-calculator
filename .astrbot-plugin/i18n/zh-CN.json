@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "display_name": "BMI 计算器",
+    "short_desc": "计算 BMI 与健康分级，可选 AI 健康建议。",
+    "desc": "计算身高（cm）与体重（斤）对应的 BMI，按连续区间输出健康分级与提示语；可选用 AstrBot 内置 LLM 提供个性化健康建议，并注册 calculate_bmi 工具供 Agent 调用。"
+  },
+  "config": {
+    "underweight": {
+      "description": "【低体重】提示语列表",
+      "hint": "BMI < 18.5 时随机选取一条"
+    },
+    "normal": {
+      "description": "【正常体重】提示语列表",
+      "hint": "18.5 ≤ BMI < 25 时随机选取一条"
+    },
+    "overweight": {
+      "description": "【超重】提示语列表",
+      "hint": "25 ≤ BMI < 30 时随机选取一条"
+    },
+    "moderately_obese": {
+      "description": "【肥胖（一级）】提示语列表",
+      "hint": "30 ≤ BMI < 35 时随机选取一条"
+    },
+    "severely_obese": {
+      "description": "【肥胖（二级）】提示语列表",
+      "hint": "35 ≤ BMI < 40 时随机选取一条"
+    },
+    "very_severely_obese": {
+      "description": "【肥胖（三级）】提示语列表",
+      "hint": "BMI ≥ 40 时随机选取一条"
+    },
+    "enable_ai_advice": {
+      "description": "启用 AI 健康建议",
+      "hint": "开启后在规则结果后追加 LLM 生成的健康建议；默认关闭"
+    },
+    "ai_provider_id": {
+      "description": "AI 建议使用的模型提供商",
+      "hint": "从已配置的对话模型中选择；留空则使用当前会话默认模型"
+    },
+    "ai_timeout_seconds": {
+      "description": "AI 请求超时时间（秒）",
+      "hint": "单次 LLM 调用超时时间，超时后按重试策略处理，最终失败时降级为纯规则输出"
+    },
+    "ai_max_retries": {
+      "description": "AI 请求最大重试次数",
+      "hint": "仅对超时、429 与 5xx 错误进行指数退避重试"
+    },
+    "ai_rate_limit_per_minute": {
+      "description": "每会话每分钟 AI 建议次数上限",
+      "hint": "按会话独立限流，超过上限时跳过 AI 建议"
+    }
+  },
+  "messages": {
+    "missing_params": "请输入正确的身高（cm）和体重（斤），如：bmi 175 145。",
+    "not_number": "身高（cm）和体重（斤）应该输入数字，如：bmi 175 145。",
+    "zero_value": "身高（cm）和体重（斤）都不能为0，请输入有效的数值。",
+    "out_of_range": "您输入的身高（cm）和体重（斤）数值似乎不太正常，请输入人类可能的数值范围内的数据，例如：bmi 170 120。",
+    "invalid_bmi": "计算出的BMI数值异常，请检查输入的身高（cm）和体重（斤）数值是否准确。",
+    "result_line": "您的BMI指数为{bmi}。",
+    "ai_prefix": "AI 健康建议：",
+    "category_underweight": "低体重",
+    "category_normal": "正常体重",
+    "category_overweight": "超重",
+    "category_moderately_obese": "肥胖（一级）",
+    "category_severely_obese": "肥胖（二级）",
+    "category_very_severely_obese": "肥胖（三级）",
+    "tool_invalid_args": "参数 height_cm 和 weight_jin 必须为数字。",
+    "tool_result": "BMI：{bmi}，分级：{category}。",
+    "language_name": "简体中文"
+  }
+}
