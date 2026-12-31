@@ -316,3 +316,45 @@ $:
                     --local_path /tmp/agfs.tar.gz \
                     --cos_key ${CNB_REPO_NAME}/agfs.tar.gz
                   echo "记忆快照已同步到COS"
+
+main:
+    pull_request:
+        - name: 单元测试
+          runner:
+              cpus: 4
+          docker:
+              image: docker.cnb.cool/xmzzuzhi/cnb-docker/python:0.0.1
+          stages:
+              - name: 运行单元测试
+                # 纯逻辑用例（calculator/formatter/llm_client/prompts）不依赖 AstrBot，
+                # 用模块名逐一列举以排除集成用例，失败即暴露确定性计算/文案/重试回归。
+                script:
+                    - python3 -m unittest tests.test_calculator tests.test_formatter tests.test_llm_client tests.test_prompts -v
+        - name: 集成测试
+          runner:
+              cpus: 16
+          docker:
+              image: docker.cnb.cool/xmzzuzhi/cnb-docker/python:0.0.1
+          stages:
+              - name: 克隆AstrBot并派生astrbot包
+                # 与 vscode 工作区同款准备：克隆上游到 AstrBot/，
+                # 再把 astrbot 包派生到仓库根，使以仓库根为 sys.path 根的导入成立。
+                script:
+                    - git clone --depth 1 https://github.com/AstrBotDevs/AstrBot.git AstrBot
+                    - cp -r AstrBot/astrbot ./astrbot
+              - name: 安装AstrBot宿主依赖
+                # 集成用例走真实 PluginManager/Context/Provider，必须装齐宿主依赖
+                # （pydantic、deprecated、sqlmodel 等），本插件自身无第三方依赖。
+                script:
+                    - python3 -m pip install --no-cache-dir -r AstrBot/requirements.txt
+              - name: 运行集成测试
+                # 缺 AstrBot/pydantic 时该测试类会整体 skip 而显示 OK，
+                # 这里把 skipped 视为失败，避免「静默跳过=通过」的假绿。
+                script:
+                    - |
+                      set -euo pipefail
+                      python3 -m unittest tests.test_astrbot_integration -v 2>&1 | tee /tmp/astrbot-integration.log
+                      if grep -q 'skipped' /tmp/astrbot-integration.log; then
+                        echo "❌ 集成测试被跳过：AstrBot 或 pydantic 未就绪" >&2
+                        exit 1
+                      fi
