@@ -812,8 +812,11 @@ pre-commit run --all-files
 
 ### 10.7. CI/CD 要点（详见 `.cnb.yml`）
 
-- **事件范围**：`$: vscode:` 单一事件（开发工作区），**没有** `push` 事件、没有 GitHub 镜像同步 `git-sync` stage —— 因此 §3.5 的双端 PR 要求对本仓库**不适用**，PR 只在 CNB 侧维护。
+- **事件范围**：`$: vscode:`（开发工作区）与 `main: pull_request:`（PR 质量门禁）；**没有** `push` 事件、没有 GitHub 镜像同步 `git-sync` stage —— 因此 §3.5 的双端 PR 要求对本仓库**不适用**，PR 只在 CNB 侧维护。
 - **工作区装配**：APT 源加固为 HTTPS → 授予 `install_gpg_keys.sh` 执行权限 → 安装 CLI（claude / qwen / CodeBuddy / Kilo / OpenCode / OMP / Codex / Qoder）→ 拉取 OMP 与 Codex 配置（tccli COS，落盘后 `chmod 600` 并校验字段）→ 安装 OpenViking → 安装 Git LFS → 克隆 AstrBot 并派生 `astrbot` 包 → 重克隆两个 skill 仓（`skill-astrbot-dev` / `astrbot_plugin_developer`）→ 安装 code-review-graph 并为 AstrBot 建结构图（stdio MCP 接线）→ 恢复 OpenViking 记忆快照并启动 server。
 - **记忆写入侧（勿删）**：恢复 stage 必须在 server 就绪后 `claude mcp add --transport http openviking http://127.0.0.1:1933/mcp`（缺 `--transport http` 会被当 stdio 命令 spawn 而静默失败）；`endStages` 停服后按非空 `.md` 计数打包 `viking` 目录上传 COS，计数为 0 时跳过。
-- **流水线不跑单测/lint**：`.cnb.yml` 无 unittest / ruff / pre-commit stage，质量门禁全靠本地 `pre-commit run --all-files` + 单测自检后再提 PR。
+- **PR 流水线（`main: pull_request:`，两条并行）**：
+  - **单元测试**（cpus 4）：不装任何依赖，直接 `python3 -m unittest tests.test_calculator tests.test_formatter tests.test_llm_client tests.test_prompts -v`，秒级反馈纯逻辑回归；
+  - **集成测试**（cpus 16）：克隆上游到 `AstrBot/` → `cp -r AstrBot/astrbot ./astrbot` → `pip install -r AstrBot/requirements.txt` → 跑 `tests.test_astrbot_integration`，并在日志出现 `skipped` 时**主动判失败**（否则缺 AstrBot 时整类 skip 仍显示 OK，形成假绿）。
+- **lint 仍不在流水线内**：ruff 与格式检查靠本地 `pre-commit run --all-files`（`.pre-commit-config.yaml` 无 `--fix`），提 PR 前必须跑通。
 - **凭证通道**：`TENCENT_SECRET_ID` / `TENCENT_SECRET_KEY`（tccli COS）、`DASHSCOPE_API_KEY`（生成 `ov.conf`）均来自 CNB 注入；禁止落盘明文或写进仓库。
