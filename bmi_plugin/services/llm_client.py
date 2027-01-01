@@ -39,9 +39,13 @@ class LLMContext(Protocol):
         prompt: str | None = None,
         system_prompt: str | None = None,
         **kwargs: Any,
-    ) -> Any: ...
+    ) -> Any:
+        """调用 AstrBot 文本生成接口。"""
+        ...
 
-    async def get_current_chat_provider_id(self, umo: str) -> str: ...
+    async def get_current_chat_provider_id(self, umo: str) -> str:
+        """返回当前会话默认聊天 Provider ID。"""
+        ...
 
 
 class LLMClient:

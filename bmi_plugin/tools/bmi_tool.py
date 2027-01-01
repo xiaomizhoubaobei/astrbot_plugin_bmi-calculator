@@ -42,6 +42,7 @@ class BMICalculatorTool(FunctionTool[AstrAgentContext]):
     async def call(
         self, context: ContextWrapper[AstrAgentContext], **kwargs: Any
     ) -> ToolExecResult:
+        """处理 Agent 工具调用，返回确定性 BMI 文案。"""
         del context
         try:
             height_cm = float(kwargs["height_cm"])

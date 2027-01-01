@@ -35,6 +35,7 @@ class PromptLoader:
 
     @property
     def directory(self) -> Path:
+        """返回 Prompt 目录。"""
         return self._directory
 
     def load(self) -> PromptBundle:

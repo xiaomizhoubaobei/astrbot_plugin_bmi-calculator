@@ -176,7 +176,7 @@ download_key() {
     host="$(printf '%s' "$url" | sed -E 's#https?://([^/]+)/.*#\1#')"
     bucket="${host%%.*}"
     region="${host#*.cos.}"; region="${region%.myqcloud.com}"
-    cos_key="${url#*://$host/}"
+    cos_key="${url#*://"$host"/}"
     if command -v tccli >/dev/null 2>&1 \
         && [ -n "${TENCENT_SECRET_ID:-}" ] && [ -n "${TENCENT_SECRET_KEY:-}" ]; then
         export TENCENTCLOUD_SECRET_ID="${TENCENT_SECRET_ID}" \

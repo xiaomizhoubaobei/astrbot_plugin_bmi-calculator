@@ -2,6 +2,8 @@
 
 # AstrBot 为可选集成依赖，缺失时整个测试类跳过；声明该守卫导致的未绑定告警关闭。
 # pyright: reportPossiblyUnboundVariable=false
+# FakeProvider/FakeProviderManager 定义在测试类内部，pylint 会误判为使用前未绑定。
+# pylint: disable=possibly-used-before-assignment
 
 from __future__ import annotations
 
