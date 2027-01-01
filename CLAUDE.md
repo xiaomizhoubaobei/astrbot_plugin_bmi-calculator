@@ -19,8 +19,8 @@ git log --show-signature   # 确认签名落在个人密钥上
 # 单元测试（unittest，不是 pytest；纯逻辑用例无需 AstrBot）
 python3 -m unittest tests.test_calculator tests.test_formatter tests.test_llm_client tests.test_prompts -v
 
-# 提交前格式/静态检查（与 .pre-commit-config.yaml 的 rev 一致，ruff 0.17.6；本地可加 --fix，CI 不允许）
-python3 -m pip install ruff==0.17.6 pre-commit
+# 提交前格式/静态检查（版本以 .pre-commit-config.yaml 的 rev 为准；钩子自动修复后重跑至全绿）
+python3 -m pip install pre-commit
 pre-commit run --all-files
 ```
 

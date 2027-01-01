@@ -30,18 +30,16 @@
   1. 安装 pre-commit：`pip install pre-commit`
   2. 手动对所有文件运行检查：`pre-commit run --all-files`
 
-- Ruff 检查钩子使用 `ruff-check`，格式化钩子保持 `ruff-format`。
-- **本地修复、CI 校验**：共享钩子配置不带 `--fix`；本地开发时显式使用 `--fix`，检查修改后提交。CI/CD（含 CNB 与 pre-commit.ci）不得给 Ruff 检查添加 `--fix`，也不得通过失败后重跑将未提交的自动修复视为通过。
-- 本地使用与 `.pre-commit-config.yaml` 中 `rev` 一致的 Ruff 版本，仅处理 Git 跟踪的 Python 文件，避免扫描上游源码副本：
+- 检查钩子以 `.pre-commit-config.yaml` 为唯一入口：black 格式化、flake8 语法/风格、isort 导入排序、mypy 类型检查、pydocstyle 文档字符串、pylint E 级错误，以及 gitleaks、shellcheck 与通用文件检查。
+- **本地修复、CI 校验**：共享钩子配置不带 `--fix`；钩子自动修复文件后必须重新运行直至全部通过。CI/CD（含 CNB 与 pre-commit.ci）不得通过失败后重跑把未提交的自动修复视为通过。
+- 本地使用与 `.pre-commit-config.yaml` 中 `rev` 一致的版本（black `26.12.0`、flake8 `7.5.0`、isort `10.0.0b3`、mypy `v2.4.1`、pydocstyle `6.3.0`、pylint `v4.1.3`）；升级任一工具时同步更新 `.pre-commit-config.yaml` 与本文件：
 
   ```bash
-  python -m pip install ruff==0.17.6 pre-commit
-  git ls-files -z -- '*.py' '*.pyi' '*.ipynb' | xargs -0 -r ruff check --fix --force-exclude \
-    --config 'lint.isort.known-third-party = ["astrbot", "astrbot_plugin_bmi_calculator"]'
+  python -m pip install pre-commit
   pre-commit run --all-files
   ```
 
-- 若格式化等其他钩子修改了文件，本地检查修改后重新运行至全部通过；CI 单次检查失败即失败。升级 Ruff 时同步更新上述本地版本。
+- pre-commit 只处理 Git 跟踪文件，`AstrBot/`、`astrbot/` 等未跟踪副本不会进入检查；CI 单次检查失败即失败，提交前必须确认本地全钩子通过。
 
 ### 1.5 GPG 签名
 项目开启了 commit 签名。
@@ -735,7 +733,7 @@ python3 /app/scripts/bailian-memory.py delete --node-id node_abc
 ├── README.md                    # 使用说明（指令 / 配置表 / AI 行为 / 开发）
 ├── CHANGELOG.md                 # Keep a Changelog + 语义化版本
 ├── tests/                       # unittest：calculator / formatter / llm_client / prompts / AstrBot 集成
-├── ruff.toml  .pre-commit-config.yaml
+├── .pre-commit-config.yaml     # black / flake8 / isort / mypy 等 pre-commit 钩子
 ├── .cnb.yml                     # CNB 流水线（仅 vscode 工作区事件 + 记忆快照）
 └── install_gpg_keys.sh          # GPG 签名环境初始化脚本
 ```
@@ -801,8 +799,8 @@ python3 -m pip install -r AstrBot/requirements.txt
 # 3) 跑单测（纯逻辑用例无需 AstrBot，集成用例会自动 skip）
 python3 -m unittest discover -s tests -v
 
-# 4) 提交前格式/静态检查（与 .pre-commit-config.yaml 的 rev 一致）
-python3 -m pip install ruff==0.17.6 pre-commit
+# 4) 提交前格式/静态检查（版本以 .pre-commit-config.yaml 的 rev 为准）
+python3 -m pip install pre-commit
 pre-commit run --all-files
 ```
 
@@ -818,5 +816,5 @@ pre-commit run --all-files
 - **PR 流水线（`main: pull_request:`，两条并行）**：
   - **单元测试**（cpus 4）：不装任何依赖，直接 `python3 -m unittest tests.test_calculator tests.test_formatter tests.test_llm_client tests.test_prompts -v`，秒级反馈纯逻辑回归；
   - **集成测试**（cpus 16）：克隆上游到 `AstrBot/` → `cp -r AstrBot/astrbot ./astrbot` → `pip install -r AstrBot/requirements.txt` → 跑 `tests.test_astrbot_integration`，并在日志出现 `skipped` 时**主动判失败**（否则缺 AstrBot 时整类 skip 仍显示 OK，形成假绿）。
-- **lint 仍不在流水线内**：ruff 与格式检查靠本地 `pre-commit run --all-files`（`.pre-commit-config.yaml` 无 `--fix`），提 PR 前必须跑通。
+- **lint 仍不在流水线内**：black / flake8 / isort / mypy / pydocstyle / pylint 等检查靠本地 `pre-commit run --all-files`（`.pre-commit-config.yaml` 无 `--fix`），提 PR 前必须跑通。
 - **凭证通道**：`TENCENT_SECRET_ID` / `TENCENT_SECRET_KEY`（tccli COS）、`DASHSCOPE_API_KEY`（生成 `ov.conf`）均来自 CNB 注入；禁止落盘明文或写进仓库。
