@@ -65,7 +65,7 @@ pre-commit run --all-files
 - **没有 `docs/` 目录**：说明只写在 README 与 `prompts/` 里，不要引用不存在的文档。
 - **改 AstrBot API 前先查上游源码（强制）**：涉及 `plain_result` / `MessageEventResult` / `filter` / `Star` / `Context` 等 AstrBot API 修改，动手前先查 `AstrBot/` 源码（重点 `astrbot/core/platform/astr_message_event.py`、`astrbot/core/message/message_event_result.py`、`astrbot/api/` 对外导出清单），以源码契约为唯一事实（AGENTS.md §3.6）。
 - **提交必须是中文且签名**：Angular 格式 `type(scope): subject`（AGENTS.md §1）；所有提交（含 `docs`/`chore`）先 `bash install_gpg_keys.sh`，未签名/验签未通过禁止 push。
-- **CNB 推送约束**：禁止直接 push 主分支，走 PR（CNB API 操作先从 `https://api.cnb.cool/swagger.json` 查接口定义，调用时 `Content-Type` 与 `Accept` 均带 `application/vnd.cnb.api+json`）。本仓库 `.cnb.yml` **没有** GitHub 镜像同步 stage，AGENTS.md §3.5 的双端 PR 要求不适用。
+- **CNB 推送约束**：禁止直接 push 主分支，走 PR（CNB API 操作先从 `https://api.cnb.cool/swagger.json` 查接口定义，调用时 `Content-Type` 与 `Accept` 均带 `application/vnd.cnb.api+json`）。本仓库 `.cnb.yml` 已含 `main: push:` 的 `git-sync` 同步到 `https://github.com/xiaomizhoubaobei/astrbot_plugin_bmi-calculator.git`，AGENTS.md §3.5 的双端 PR 要求适用：CNB 建 PR 时须在 GitHub 镜像同步创建同名、同分支、同内容 PR。
 - **CI 与 lint 分工**：`.cnb.yml` 的 `main: pull_request:` 只有两条并行流水线——单元测试（纯逻辑四条用例）与集成测试（克隆上游、跑集成用例且日志出现 `skipped` 即判失败）；lint/格式不在流水线内，靠本地 `pre-commit run --all-files`（共享钩子不带 `--fix`，本地 `--fix` 后须重新检查至通过）。`.cnb.yml` 的 `$: vscode:` 是开发工作区装配与 OpenViking 记忆快照，排查问题时别混淆。
 
 ## 任务收尾记忆纪律（每次任务必做）

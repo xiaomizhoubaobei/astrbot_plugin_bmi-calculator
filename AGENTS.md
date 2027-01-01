@@ -734,7 +734,7 @@ python3 /app/scripts/bailian-memory.py delete --node-id node_abc
 ├── CHANGELOG.md                 # Keep a Changelog + 语义化版本
 ├── tests/                       # unittest：calculator / formatter / llm_client / prompts / AstrBot 集成
 ├── .pre-commit-config.yaml     # black / flake8 / isort / mypy 等 pre-commit 钩子
-├── .cnb.yml                     # CNB 流水线（仅 vscode 工作区事件 + 记忆快照）
+├── .cnb.yml                     # CNB 流水线（vscode 工作区 + PR 门禁 + GitHub 镜像同步）
 └── install_gpg_keys.sh          # GPG 签名环境初始化脚本
 ```
 
@@ -810,7 +810,8 @@ pre-commit run --all-files
 
 ### 10.7. CI/CD 要点（详见 `.cnb.yml`）
 
-- **事件范围**：`$: vscode:`（开发工作区）与 `main: pull_request:`（PR 质量门禁）；**没有** `push` 事件、没有 GitHub 镜像同步 `git-sync` stage —— 因此 §3.5 的双端 PR 要求对本仓库**不适用**，PR 只在 CNB 侧维护。
+- **事件范围**：`$: vscode:`（开发工作区）、`main: pull_request:`（PR 质量门禁）与 `main: push:`（同步到 GitHub 镜像 `xiaomizhoubaobei/astrbot_plugin_bmi-calculator`）；因此 §3.5 的双端 PR 要求对本仓库**适用**，提 PR 时须在 CNB 与 GitHub 镜像同步创建同名、同分支、同内容的 PR。
+- **GitHub 镜像同步**：`main: push:` 使用 `tencentcom/git-sync` 强制覆盖同步到 `https://github.com/xiaomizhoubaobei/astrbot_plugin_bmi-calculator.git`，凭据来自密钥仓库 `https://cnb.cool/XMZZUZHI/key/-/blob/main/Github.yml`（`GIT_USERNAME` / `GIT_ACCESS_TOKEN` / `GIT_EMAIL`）；作业必须保留 `services: - docker`。
 - **工作区装配**：APT 源加固为 HTTPS → 授予 `install_gpg_keys.sh` 执行权限 → 安装 CLI（claude / qwen / CodeBuddy / Kilo / OpenCode / OMP / Codex / Qoder）→ 拉取 OMP 与 Codex 配置（tccli COS，落盘后 `chmod 600` 并校验字段）→ 安装 OpenViking → 安装 Git LFS → 克隆 AstrBot 并派生 `astrbot` 包 → 重克隆两个 skill 仓（`skill-astrbot-dev` / `astrbot_plugin_developer`）→ 安装 code-review-graph 并为 AstrBot 建结构图（stdio MCP 接线）→ 恢复 OpenViking 记忆快照并启动 server。
 - **记忆写入侧（勿删）**：恢复 stage 必须在 server 就绪后 `claude mcp add --transport http openviking http://127.0.0.1:1933/mcp`（缺 `--transport http` 会被当 stdio 命令 spawn 而静默失败）；`endStages` 停服后按非空 `.md` 计数打包 `viking` 目录上传 COS，计数为 0 时跳过。
 - **PR 流水线（`main: pull_request:`，两条并行）**：

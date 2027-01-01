@@ -358,3 +358,21 @@ main:
                         echo "❌ 集成测试被跳过：AstrBot 或 pydantic 未就绪" >&2
                         exit 1
                       fi
+    push:
+        - services:
+            - docker
+          imports:
+            - https://cnb.cool/XMZZUZHI/key/-/blob/main/Github.yml
+          stages:
+              - name: 同步到GitHub
+                image: tencentcom/git-sync
+                settings:
+                    target_url: https://github.com/xiaomizhoubaobei/astrbot_plugin_bmi-calculator.git
+                    auth_type: https
+                    username: ${GIT_USERNAME}
+                    password: ${GIT_ACCESS_TOKEN}
+                    branch: main
+                    git_user: ${GIT_USERNAME}
+                    git_email: ${GIT_EMAIL}
+                    # 强制覆盖镜像：镜像仓库以 CNB 侧为准，分叉时用 --force 覆盖（git-sync 的 PLUGIN_FORCE）
+                    force: true
